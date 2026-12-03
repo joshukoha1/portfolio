@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joshua Ukoha Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal portfolio, confident and quick to scan
+   IDEA a metro map: his career is one line, and the three role tracks branch off it like lines to different destinations
+   PICTURE a full-width line diagram, stations for each role, three coloured branches you can tap to filter the work
+   COLOUR white / night #0e1116, black ink, finance red, CS blue, data green, amber for the two-minute pick
+   TYPE Figtree 800 + Figtree
+   LAYOUT name and pitch across the top, map full width beneath, ruled figure row; phone stacks and the map turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#545b66,#a3abb7);--line:light-dark(#e3e6ea,#262c35);--panel:light-dark(#f5f6f8,#161b22);--fin:#e6261f;--cs:#0a5cff;--dat:#00a05a;--amb:#ffb400;--stn:light-dark(#ffffff,#0e1116)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav .me{font-weight:800;font-size:17px;text-decoration:none;display:flex;align-items:center;gap:10px}
+nav .me i{width:14px;height:14px;border-radius:50%;border:4px solid var(--ink);display:inline-block}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--mute);font-weight:500}
+nav ul a:hover{color:var(--ink)}
+.hero{padding-bottom:0}
+h1{font-size:clamp(44px,7vw,80px);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:0 0 14px;text-wrap:balance}
+.pitch{font-size:clamp(18px,2vw,21px);line-height:1.45;max-width:46ch;margin:0;color:var(--ink)}
+.pitch span{color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:16px;cursor:pointer;font-family:inherit}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.tab:focus-visible,a:focus-visible{outline:3px solid var(--amb);outline-offset:3px}
+.fig{position:relative;min-height:360px;margin-top:28px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-family:Figtree,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.fig .br{cursor:pointer}
+.fig .br:hover path{stroke-width:11}
+.fig .dim{opacity:.22}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:8px}
+.figs div{padding:18px 18px 4px 0}
+.figs div+div{padding-left:18px;border-left:1px solid var(--line)}
+.figs b{display:block;font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.figs span{display:block;color:var(--mute);font-size:14px;line-height:1.4;margin-top:4px}
+h2{font-size:clamp(32px,4vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 8px;text-wrap:balance}
+.lede{color:var(--mute);margin:0 0 24px;max-width:62ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tab{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px/1 Figtree,system-ui,sans-serif;cursor:pointer}
+.tab i{width:12px;height:12px;border-radius:50%;background:var(--c,var(--ink))}
+.tab[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.tab[aria-pressed=true] i{box-shadow:0 0 0 2px var(--bg)}
+.quick{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:color-mix(in srgb,var(--amb) 22%,var(--bg));border:1.5px solid var(--amb);border-radius:14px;padding:14px 18px;margin-bottom:22px}
+.quick b{font-weight:800}
+.quick .fold{margin-left:auto;font-weight:600;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:8px;padding:20px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);text-decoration:none;transition:border-color .15s}
+.card:hover{border-color:var(--ink)}
+.card .hd{display:flex;align-items:center;gap:12px}
+.rd{flex:none;width:44px;height:44px;border-radius:50%;border:5px solid var(--c);display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--stn)}
+.card h3{font-size:18px;line-height:1.25;margin:0;font-weight:800}
+.card p{margin:0;color:var(--mute);font-size:15px;line-height:1.5;flex:1}
+.card .ft{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;padding-top:6px;border-top:1px solid var(--line)}
+.card .ft span:first-child{color:var(--mute);font-weight:500}
+.pips{display:flex;gap:4px;margin-left:auto}
+.pips i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.about{background:var(--panel)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px}
+.cols p{margin:0 0 14px;max-width:60ch}
+.trait{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.trait li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.trait li:first-child{border-top:2px solid var(--ink)}
+.trait i{width:14px;height:14px;border-radius:50%;border:4px solid var(--c);margin-top:4px}
+.trait b{display:block}
+.trait span{color:var(--mute);font-size:15px}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+.contact{background:var(--ink);color:var(--bg)}
+.contact h2{color:var(--bg)}
+.contact .lede{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.links a,.links button{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--bg) 25%,var(--ink));text-decoration:none;color:var(--bg);background:transparent;font:inherit;text-align:left;cursor:pointer}
+.links a:hover,.links button:hover{border-color:var(--bg)}
+.links small{font-size:14px;color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.links strong{font-size:17px;overflow-wrap:anywhere}
+.dl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:22px;font-size:15px}
+.dl span{color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.dl a{color:var(--bg);font-weight:600;text-underline-offset:3px}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.cta{justify-content:flex-start}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){padding-left:0;border-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:700px){.cols,.links{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.fig{min-height:430px}.quick .fold{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}.fig .flow{animation:none!important}}
+@keyframes run{to{stroke-dashoffset:-48}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="me" href="#top"><i></i>Joshua Ukoha</a>
+  <ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Joshua Ukoha</h1>
+        <p class="pitch">Finance, operations and client work from running a £3.2M staffing business inside a 22-venue hospitality group, then demoing AI to law firms. <span>AAT Level 3, studying CIMA, based in Swindon.</span></p>
+      </div>
+      <div class="cta">
+        <a class="btn solid" href="#work">See the work</a>
+        <a class="btn" href="files/Joshua-Ukoha-Portfolio.pdf" target="_blank" rel="noopener">One-page PDF</a>
+      </div>
+    </div>
+    <div class="fig" id="map" role="img" aria-label="Career line from accounting apprentice in 2018 to AI demos in 2026, branching into three portfolio tracks: finance, customer success and data and RevOps"><svg id="mapsvg"></svg></div>
+    <div class="figs">
+      <div><b>£3.25M</b><span>turnover at the staffing business I co-founded, Aug 2022 to Nov 2024</span></div>
+      <div><b>287</b><span>people worked paid shifts across 15+ client sites</span></div>
+      <div><b>47.2%</b><span>demo-to-paid, from 53 of 62 UK demos I ran</span></div>
+      <div><b>~6x</b><span>bookings to ad spend over an 83-day paid social campaign</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>The work</h2>
+    <p class="lede">Real pieces I wrote and built at the time, in Xero, Sage, HubSpot and Google Sheets. Pick the track that fits the role, or tap a line on the map.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="Filter by track"></div>
+    <div class="quick" id="quick"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap cols">
+    <div>
+      <h2>Commercial by trade, analytical by nature</h2>
+      <p>I started as an accounting apprentice at 18 and moved into finance and operations at a 22-venue hospitality group. Spotting how much the group spent on agency staff, I made the case for bringing it in-house and became founding director of the staffing business that did it.</p>
+      <p>Running it meant doing the finance, the client management and the systems at once: payroll and invoicing, weekly feedback from every client venue, a sales pipeline, and the management accounts. Since then I've run product demos for an AI legal tech company and shipped my own iOS app.</p>
+      <p>I'm looking for roles where commercial, finance and AI overlap, open to hybrid and remote.</p>
+    </div>
+    <ul class="trait">
+      <li style="--c:var(--fin)"><i></i><div><b>Build the tracker before deciding</b><span>Budget-vs-actual packs, variance reports and forecasts that boards actually used.</span></div></li>
+      <li style="--c:var(--cs)"><i></i><div><b>Stay close to the client</b><span>A weekly feedback loop with every venue got invoices approved and paid faster.</span></div></li>
+      <li style="--c:var(--dat)"><i></i><div><b>Systemise it for others</b><span>One hours export turned into invoices, a Xero import and payroll, with no retyping.</span></div></li>
+      <li style="--c:var(--amb)"><i></i><div><b>Test small, then scale</b><span>Trials and A/B tests first, so the bigger call rests on real numbers.</span></div></li>
+    </ul>
+  </div>
+  <div class="wrap"><p class="note">Names and identifying details have been removed from every piece; the numbers and analysis are my own. The workbook uses fictional sample data so the formulas can be followed end to end.</p></div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p class="lede">Happy to walk you through any of this on a call, or in person if you're within reach of Swindon.</p>
+    <div class="links">
+      <button type="button" id="copy"><small>Email (tap to copy)</small><strong>ukohajoshua@gmail.com</strong></button>
+      <a href="https://www.linkedin.com/in/josh-ukoha-ba383332b"><small>LinkedIn</small><strong>josh-ukoha ↗</strong></a>
+      <a href="https://calendly.com/ukohajoshua/new-meeting"><small>Book a call</small><strong>Calendly ↗</strong></a>
+    </div>
+    <div class="dl"><span>Want it on paper?</span><a href="files/Joshua-Ukoha-Portfolio.pdf" target="_blank" rel="noopener">Download the one-page PDF</a><a href="files/Joshua-Ukoha-Portfolio.docx" target="_blank" rel="noopener">Download the Word version</a></div>
+  </div>
+</section>
+<footer><span>Joshua Ukoha, Swindon, UK</span><span>Every piece opens in Google Drive, view only · <a href="files/Joshua-Ukoha-Portfolio.pdf" target="_blank" rel="noopener">PDF version</a></span></footer>
+
+<script>
+{
+const D='https://docs.google.com/document/d/',S='https://docs.google.com/spreadsheets/d/';
+const T={
+  all:{name:'All work',c:'var(--ink)',quick:['F1','CS3'],quickTxt:'read F1, then CS3.',folder:'https://drive.google.com/drive/folders/1FUUU5wYUF8a_ivuiAXZpiZptevCPTxdo'},
+  finance:{name:'Finance',c:'var(--fin)',quick:['F1','F3'],quickTxt:'read F1, then the recommendations at the end of F3.',folder:'https://drive.google.com/drive/folders/1SZCsGDqqiJ738Oqb87B2kqL76U640JSv'},
+  cs:{name:'Customer success',c:'var(--cs)',quick:['CS3'],quickTxt:'read CS3, the weekly client feedback system.',folder:'https://drive.google.com/drive/folders/1Uj38HkOy270oveVvCW2Ni8np5mGJGy0N'},
+  data:{name:'Data & RevOps',c:'var(--dat)',quick:['D1'],quickTxt:'open D1 and read the "1. Start Here" tab.',folder:'https://drive.google.com/drive/folders/1odq-hqdQVdrZc1cdzi9HFYdqI2tx44Fr'}
+};
+const P=[
+  {t:'Venue performance report and forecast',d:'Monthly management reporting: GP%, wage %, breakeven turnover, a four-month forecast and balance sheet commentary.',m:3,on:{finance:['F1',D+'1kHodd8SB8xGKbDW03L9bC4_SnI5V8cSvwZuywY0Pma0']}},
+  {t:'Weekly client feedback system',d:'Client sign-off on staff every week at every venue: closer relationships, faster invoice approval and real quotes for marketing.',m:2,on:{cs:['CS3',D+'1dozaXeBH7UR01HrtpxT3QXo9vnsKW7UFDCSiLzAYJAw'],finance:['F5',D+'1Gzsq_YN0RxkjG9s8vGzUILov_2fg6IJk8l5ZjLfipkU']}},
+  {t:'Payroll-to-invoice automation workbook',d:'One weekly hours export becomes client invoices, a Xero bulk-import file, timesheets and payroll, with no retyping. Open the "1. Start Here" tab first.',m:5,on:{data:['D1',S+'18N7mswOqoVsxDXXavKXttaJX28ET8B8tkVHZYLzBYB8'],finance:['F6',S+'1h230BcPfK9d2izyQrqWjRj0V76RMWixA_hsb_m__dR8']}},
+  {t:'New pub variance analysis',d:'Month-on-month variance by food and drink, a labour cost diagnosis, and menu and pricing recommendations.',m:3,on:{finance:['F3',D+'1uESUAZaB3tCG3yVC7PKL5GVI-ys7wqPMUUlacBZVHSc']}},
+  {t:'New pub start-up cost review',d:'Budget vs actual (£168K against a ~£50K budget), challenging intercompany recharges, and an action plan.',m:2,on:{finance:['F2',D+'1S3419xJKxn6j6lPeX1cskHOD7pz4TW3EDapjConaiCA']}},
+  {t:'Group restructure proposal',d:'The case for a holding company: group loss relief, VAT grouping, a ~£77.5K modelled tax saving and a 10-step plan.',m:4,on:{finance:['F4',D+'1s_B50Cp5NZrVaV0bJDuEmDiP7LdrwNNfwgcTl3y2DNQ']}},
+  {t:'Private events pipeline and playbook',d:'A seven-stage HubSpot pipeline I built, with templates, playbooks and automated tasks so the team followed up consistently.',m:3,on:{cs:['CS1',D+'1BvWfKVM1EGjKWIdUhDYl-2rWt2X7Qf_luyNC7RSRSwI']}},
+  {t:'Client case studies',d:'Four client accounts, from a 200,000-visitor event to a 24-hour airbase catering contract, with client testimonials.',m:4,on:{cs:['CS2',D+'1IaykUDd-we_-Grwjai-wU1CIqCF8p7CnJOiIblF_sl0']}},
+  {t:'22-venue incentive model',d:'Venue-by-venue contribution and P&L analysis behind profit-share and KPI incentives for managers, written for the group board.',m:4,on:{data:['D2',D+'1YPhrqfC0WYzQdY30xFg1kEFFP5oFYPXHTrBXq-PO8uI']}},
+  {t:'Paid social campaign tracker',d:'Daily spend, cost per click, cost per cover and ROAS against break-even: about £16.7K of bookings from £2.76K of spend.',m:3,on:{data:['D3',S+'1mbe-iv1JelGjupx4NtSkYIolB4WFkYqqmipTUQAg_t4']}}
+];
+const order=['finance','cs','data'];
+const count=k=>P.filter(p=>p.on[k]).length;
+const tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),quick=document.getElementById('quick');
+tabs.innerHTML=['all',...order].map(k=>`<button class="tab" type="button" id="tab-${k}" data-k="${k}" style="--c:${T[k].c}"><i></i>${T[k].name} <span style="opacity:.6">${k==='all'?P.length:count(k)}</span></button>`).join('');
+let cur='all';
+function render(){
+  const k=cur;
+  for(const b of tabs.children)b.setAttribute('aria-pressed',b.dataset.k===k);
+  const list=k==='all'?P:P.filter(p=>p.on[k]);
+  const sorted=k==='all'?list:[...list].sort((a,b)=>a.on[k][0].localeCompare(b.on[k][0],undefined,{numeric:true}));
+  grid.innerHTML=sorted.map(p=>{
+    const tk=k==='all'?order.find(o=>p.on[o]):k;
+    const [code,url]=p.on[tk];
+    const pips=order.filter(o=>p.on[o]).map(o=>`<i style="--c:${T[o].c}" title="${T[o].name}"></i>`).join('');
+    return `<a class="card" href="${url}" style="--c:${T[tk].c}"><div class="hd"><span class="rd">${code}</span><h3>${p.t}</h3></div><p>${p.d.replace(/&/g,'&amp;')}</p><div class="ft"><span>${p.m} min read</span><span class="pips">${pips}</span><span>Open ↗</span></div></a>`;
+  }).join('');
+  quick.innerHTML=`<span><b>Only got two minutes?</b> ${T[k].quickTxt}</span><a class="fold" href="${T[k].folder}">Open the ${k==='all'?'full':T[k].name.toLowerCase()} folder ↗</a>`;
+  draw();
+}
+function setTrack(k,push){
+  cur=T[k]?k:'all';
+  if(push){try{history.replaceState(null,'',cur==='all'?location.pathname+location.search:'#'+cur)}catch(e){location.hash=cur==='all'?'':cur}}
+  render();
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)setTrack(b.dataset.k,true)});
+const fromHash=()=>{const h=location.hash.slice(1);if(T[h])setTrack(h,false);else if(!h)setTrack('all',false)};
+addEventListener('hashchange',fromHash);
+
+/* metro map */
+const svg=document.getElementById('mapsvg'),box=document.getElementById('map');
+const ST=[['2018','Accounting apprentice'],['2021','Group finance & ops'],['2022','Founding director'],['2026','AI product demos'],['Now','Studying CIMA']];
+const LN=[['data','var(--dat)'],['cs','var(--cs)'],['finance','var(--fin)']];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(){
+  const W=box.clientWidth,H=box.clientHeight;if(!W)return;
+  let s='';const sw=8;
+  const lab=(x,y,txt,a,w,sz)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-weight="${w}" font-size="${sz}">${txt}</text>`;
+  if(W>=560){
+    const mx=8,y0=Math.round(H*0.34),xe=W-mx,xj=Math.max(W*0.5,xe-330);
+    const off={finance:-10,cs:0,data:10},ty={finance:y0+86,cs:y0+146,data:y0+206};
+    const bx={data:xj,cs:xj+6,finance:xj+12};
+    const segs={};
+    for(const [k,c] of LN){
+      const ys=y0+off[k],x1=bx[k],deep=ty[k]-ys;
+      segs[k]=`M${mx} ${ys}H${x1}L${x1+deep} ${ty[k]}H${xe}`;
+    }
+    for(const [k,c] of LN){
+      const dim=cur!=='all'&&cur!==k?' dim':'';
+      s+=`<g class="br${dim}" data-k="${k}"><path d="${segs[k]}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/><path d="${segs[k]}" fill="none" stroke="transparent" stroke-width="28"/>`;
+      s+=`<circle cx="${xe-6}" cy="${ty[k]}" r="9" fill="var(--stn)" stroke="${c}" stroke-width="5"/>`;
+      s+=lab(xe-22,ty[k]-14,`${T[k].name}`,'end',800,15)+lab(xe-22,ty[k]+26,`${count(k)} pieces`,'end',500,13)+'</g>';
+    }
+    const x0=mx+46,x1=xj-34,step=(x1-x0)/(ST.length-1);
+    ST.forEach(([yr,t],i)=>{
+      const x=x0+i*step,up=i%2===0;
+      s+=`<rect x="${x-9}" y="${y0-21}" width="18" height="42" rx="9" fill="var(--stn)" stroke="var(--ink)" stroke-width="3"/>`;
+      if(up)s+=lab(x,y0-50,yr,'middle',800,15)+lab(x,y0-32,t,'middle',500,13);
+      else s+=lab(x,y0+44,yr,'middle',800,15)+lab(x,y0+62,t,'middle',500,13);
+    });
+    if(!reduce)s+=`<path class="flow" d="M${mx} ${y0}H${xj}" stroke="var(--bg)" stroke-width="2" stroke-dasharray="6 18" fill="none" style="animation:run 1.6s linear infinite" opacity=".7"/>`;
+  }else{
+    const x0=34,y0=18,L=30,xe=W-6,stepY=58,yA=y0+ST.length*stepY+18;
+    const off={finance:-10,cs:0,data:10},hy={data:yA,cs:yA+52,finance:yA+104};
+    for(const [k,c] of LN){
+      const x=x0+off[k],yb=hy[k]-L;
+      const d=`M${x} ${y0}V${yb}L${x+L} ${hy[k]}H${xe}`;
+      const dim=cur!=='all'&&cur!==k?' dim':'';
+      s+=`<g class="br${dim}" data-k="${k}"><path d="${d}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="transparent" stroke-width="28"/>`;
+      s+=`<circle cx="${xe-8}" cy="${hy[k]}" r="9" fill="var(--stn)" stroke="${c}" stroke-width="5"/>`;
+      s+=lab(x0+56,hy[k]-14,T[k].name,'start',800,15)+lab(xe-24,hy[k]-14,`${count(k)} pieces`,'end',500,13)+'</g>';
+    }
+    ST.forEach(([yr,t],i)=>{
+      const y=y0+18+i*stepY;
+      s+=`<rect x="${x0-21}" y="${y-9}" width="42" height="18" rx="9" fill="var(--stn)" stroke="var(--ink)" stroke-width="3"/>`;
+      s+=lab(x0+34,y-2,yr,'start',800,15)+lab(x0+34,y+15,t,'start',500,13);
+    });
+  }
+  svg.innerHTML=s;
+}
+svg.addEventListener('click',e=>{const g=e.target.closest('.br');if(!g)return;setTrack(cur===g.dataset.k?'all':g.dataset.k,true);document.getElementById('work').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+const ro=new ResizeObserver(draw);ro.observe(box);
+
+document.getElementById('copy').addEventListener('click',async e=>{
+  const b=e.currentTarget,sm=b.querySelector('small');
+  try{await navigator.clipboard.writeText('ukohajoshua@gmail.com');sm.textContent='Copied'}catch(err){sm.textContent='Email'}
+  setTimeout(()=>sm.textContent='Email (tap to copy)',2200);
+});
+fromHash();
+}
+</script>
+</body>
+</html>
